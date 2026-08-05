@@ -3,38 +3,49 @@
 #include <BLEAdvertising.h>
 #include "esp_bt.h"
 
+// Pointer to the BLE advertising object
 BLEAdvertising *pAdvertising;
 
 void setup()
 {
-  Serial.begin(115200);
+    // Initialize Serial Monitor
+    Serial.begin(115200);
 
-  // Set max power to +9dbm
-  esp_ble_tx_power_set(ESP_BLE_PWR_TYPE_ADV, ESP_PWR_LVL_P9);
+    // Set BLE transmit power to the maximum level (+9 dBm)
+    esp_ble_tx_power_set(ESP_BLE_PWR_TYPE_ADV, ESP_PWR_LVL_P9);
 
-  // Initialize BLE
-  BLEDevice::init("ESP32_RSSI_BEACON_1");
+    // Initialize the BLE device with a unique device name
+    BLEDevice::init("ESP32_RSSI_BEACON_1");
 
-  // Create advertising
-  pAdvertising = BLEDevice::getAdvertising();
+    // Get the BLE advertising instance
+    pAdvertising = BLEDevice::getAdvertising();
 
-  BLEAdvertisementData advData;
-  advData.setName("BEACON_1"); // Name for identification
+    // Configure advertising data
+    BLEAdvertisementData advData;
 
-  // Can add custom data or leave empty
-  advData.setManufacturerData("ID_01");
+    // Beacon name used for identification
+    advData.setName("BEACON_1");
 
-  pAdvertising->setAdvertisementData(advData);
+    // Optional manufacturer-specific data
+    advData.setManufacturerData("ID_01");
 
-  // Increase transmission speed (important for beacons)
-  pAdvertising->setMinInterval(0x20);
-  pAdvertising->setMaxInterval(0x20);
+    // Apply the advertising data
+    pAdvertising->setAdvertisementData(advData);
 
-  pAdvertising->start();
+    // Set the advertising interval (0x20 = 20 ms)
+    // A shorter interval increases advertising frequency,
+    // making the beacon easier to detect.
+    pAdvertising->setMinInterval(0x20);
+    pAdvertising->setMaxInterval(0x20);
 
-  Serial.println("Starting BLE advertising...");
+    // Start BLE advertising
+    pAdvertising->start();
+
+    Serial.println("Starting BLE advertising...");
 }
 
 void loop()
 {
+    // Nothing to do.
+    // BLE advertising runs automatically in the background.
 }
