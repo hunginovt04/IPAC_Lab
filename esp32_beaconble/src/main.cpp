@@ -32,7 +32,7 @@ void setup()
     // Apply the advertising data
     pAdvertising->setAdvertisementData(advData);
 
-    // Set the advertising interval (0x20 = 20 ms)
+    // Set the advertising interval (0x20 = 32 ms)
     // A shorter interval increases advertising frequency,
     // making the beacon easier to detect.
     pAdvertising->setMinInterval(0x20);
